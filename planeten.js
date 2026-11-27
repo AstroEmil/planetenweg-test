@@ -51,18 +51,18 @@ const PLANETEN = [
 
 // Beschriftung der Infokarten-Knöpfe (Dateiname ohne .pdf : angezeigter Titel)
 const INFOKARTEN = {
-  sonne: 'Infokarte_Sonne', merkur: 'Infokarte_Merkur', venus: 'Infokarte_Venus', erde: 'Infokarte_Erde', mond: 'Infokarte_Erdmond', mars: 'Infokarte_Mars',
-  ceres: 'Infokarte_Ceres', jupiter: 'Infokarte_Jupiter', io: 'Infokarte_Io', europa: 'Infokarte_Europa', ganymed: 'Infokarte_Ganymed', callisto: 'Infokarte_Callisto',
-  saturn: 'Infokarte_Saturn', titan: 'Infokarte_Titan', rhea: 'Infokarte_Rhea', uranus: 'Infokarte_Uranus', neptun: 'Infokarte_Neptun',
-  pluto: 'Infokarte_Pluto', haumea: 'Infokarte_Haumea', makemake: 'Infokarte_Makemake', eris: 'Infokarte_Eris',
+  sonne: 'sonne', merkur: 'merkur', venus: 'venus', erde: 'erde', mond: 'erdmond', mars: 'mars',
+  ceres: 'ceres', jupiter: 'jupiter', io: 'io', europa: 'europa', ganymed: 'ganymed', callisto: 'callisto',
+  saturn: 'saturn', titan: 'titan', rhea: 'rhea', uranus: 'uranus', neptun: 'neptun',
+  pluto: 'pluto', haumea: 'haumea', makemake: 'makemake', eris: 'eris',
 };
 
 // Beschriftung der Infotext-Knöpfe (Dateiname ohne .pdf : angezeigter Titel)
 const INFOTEXTE = {
-  sonne: 'Infotext_Sonne', merkur: 'Infotext_Merkur', venus: 'Infotext_Venus', erde: 'Infotext_Erde', mond: 'Infotext_Erdmond', mars: 'Infotext_Mars',
-  jupiter: 'Infotext_Jupiter', saturn: 'Infotext_Saturn', uranus: 'Infotext_Uranus', neptun: 'Infotext_Neptun',
-  jupitermonde: 'Infotext_Jupitermonde', saturnmonde: 'Infotext_Saturnmonde', neptunmonde: 'Infotext_Neptunmonde',
-  asteroidenguertel: 'Infotext_Asteroidengürtel', kuiperguertel: 'Infotext_Kuipergürtel', zwergplaneten: 'Infotext_Zwergplaneten',
+  sonne: 'sonne', merkur: 'merkur', venus: 'venus', erde: 'erde', mond: 'mond', mars: 'mars',
+  jupiter: 'jupiter', saturn: 'saturn', uranus: 'uranus', neptun: 'neptun',
+  jupitermonde: 'jupitermonde', saturnmonde: 'saturnmonde', neptunmonde: 'neptunmonde',
+  asteroidenguertel: 'asteroidengürtel', kuiperguertel: 'kuiperhürtel', zwergplaneten: 'zwergplaneten',
 };
 
 const REFERENZ = 'jupiter';   // Bezugsgröße im Größenvergleich (größter Planet)
