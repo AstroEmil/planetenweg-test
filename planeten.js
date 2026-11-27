@@ -59,7 +59,7 @@ const INFOKARTEN = {
 
 // Beschriftung der Infotext-Knöpfe (Dateiname ohne .pdf : angezeigter Titel)
 const INFOTEXTE = {
-  sonne: 'sonne', merkur: 'merkur', venus: 'venus', erde: 'erde', mond: 'mond', mars: 'mars',
+  sonne: 'sonne', merkur: 'merkur', venus: 'venus', erde: 'erde', mond: 'erdmond', mars: 'mars',
   jupiter: 'jupiter', saturn: 'saturn', uranus: 'uranus', neptun: 'neptun',
   jupitermonde: 'jupitermonde', saturnmonde: 'saturnmonde', neptunmonde: 'neptunmonde',
   asteroidenguertel: 'asteroidengürtel', kuiperguertel: 'kuiperhürtel', zwergplaneten: 'zwergplaneten',
