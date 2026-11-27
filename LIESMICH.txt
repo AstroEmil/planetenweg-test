@@ -1,0 +1,184 @@
+PLANETENWEG – FASSUNG FÜR MOODLE
+================================
+
+Was die Seite kann
+------------------
+- QR-Code scannen -> das 3D-Modell der Station erscheint sofort (keine Anmeldung,
+  kein Kurs, kein Weiterklicken).
+- Drehen (wischen), Zoomen (zwei Finger / Mausrad), "Ansicht zurücksetzen" (runder Knopf).
+- "Normiert": jedes Objekt füllt den Bildschirm.
+  "Größenvergleich": alle Objekte im selben Maßstab (Bezug: Jupiter), mit maßstabsgetreuer Skizze.
+- Unter dem Modell zwei große Knöpfe: "Infokarte" (Daten der Station) und "Infotext".
+  Bei manchen Stationen darunter kleine Knöpfe "Mehr dazu" (z. B. Infokarten von Io,
+  Europa, Ganymed, Callisto am Jupiter; Titan und Rhea am Saturn; Text zu den Monden).
+  Die PDF erscheint direkt auf der Seite (auch auf Android-Handys, die PDFs sonst nur
+  herunterladen). Mit - und + größer/kleiner, "Zurück zum Modell" oder die Zurück-Taste
+  des Handys führt wieder zum Modell.
+- Ohne Station (nur index.html) erscheint eine Übersicht mit allen Objekten – für die Lehrkraft
+  oder für die Präsentation am Beamer. Unten steht dort der Link zu den QR-Codes.
+
+
+Inhalt des Ordners
+------------------
+  index.html          die Stationsseite
+  qr.html             erzeugt die QR-Karten zum Ausdrucken (2 x 3 pro A4-Seite)
+  planeten.js         Liste der Stationen (Namen, Durchmesser, welche Infotexte) – HIER ANPASSEN
+  css/                Gestaltung
+  js/app.js           Programm der Stationsseite
+  js/qr-seite.js      Programm der QR-Seite
+  js/qrcode.js        QR-Erzeugung (qrcode-generator 2.0.4, MIT-Lizenz)
+  js/pdf.js           PDF-Anzeige (pdf.js 4.10.38 von Mozilla, Apache-2.0-Lizenz)
+  js/pdf.worker.js    gehört zu pdf.js
+  js/lizenzen/        Lizenztexte der beiden Bibliotheken
+  infokarten/         die Infokarten als PDF (nur Vorderseite, zugeschnitten; 21 Stück)
+  infotexte/          die Infotexte als PDF (bereits umbenannt, siehe unten)
+  modelle/            HIER kommen die 3D-Modelle hinein (Schritt 1)
+
+Alles liegt im Paket. Die Seite lädt nichts aus dem Internet nach (kein CDN, keine Schriften,
+keine Statistik) – es werden nur Daten mit dem Moodle-Server ausgetauscht.
+
+
+SCHRITT 1: PAKET VERVOLLSTÄNDIGEN (am PC)
+------------------------------------------
+a) 3D-Bibliothek: die Datei  model-viewer.min.js  (Version 4.1.0, schon aus dem Testpaket
+   vorhanden, Ordner js) in den Ordner  js  dieses Pakets kopieren.
+   Falls nicht vorhanden: https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js
+   im Browser öffnen, Strg+S, Name genau  model-viewer.min.js.
+
+b) 3D-Modelle in den Ordner  modelle  kopieren. Die Namen müssen GENAU so lauten
+   (klein, ohne Umlaute):
+      sonne.glb  merkur.glb  venus.glb  erde.glb  mond.glb  mars.glb
+      jupiter.glb  saturn.glb  uranus.glb  neptun.glb
+   nur für die Langfassung zusätzlich:
+      ceres.glb  pluto.glb  haumea.glb  makemake.glb  eris.glb
+
+c) Infotexte: liegen schon im Ordner  infotexte, umbenannt wie folgt:
+      Infotext_Sonne.pdf            -> sonne.pdf
+      Infotext_Merkur_2.pdf         -> merkur.pdf
+      Infotext_Venus.pdf            -> venus.pdf
+      Infotext_Mond.pdf             -> mond.pdf
+      Infotext_Mars.pdf             -> mars.pdf
+      Infotext_Jupiter.pdf          -> jupiter.pdf
+      Infotext_Jupitermonde.pdf     -> jupitermonde.pdf
+      Infotext_Saturn.pdf           -> saturn.pdf
+      Infotext_Saturnmonde.pdf      -> saturnmonde.pdf
+      Infotext_Uranus.pdf           -> uranus.pdf
+      Infotext_Neptun.pdf           -> neptun.pdf
+      Infotext_Neptunmonde.pdf      -> neptunmonde.pdf
+      Infotext_Asteroidengürtel.pdf -> asteroidenguertel.pdf
+      Infotext_Kuipergürtel.pdf     -> kuiperguertel.pdf
+      Infotext_Zwergplaneten.pdf    -> zwergplaneten.pdf
+   FEHLT NOCH: erde.pdf (an der Erde steht bis dahin "Infotext folgt").
+   Neue Fassung einer PDF: einfach mit gleichem Namen ersetzen.
+
+   Infokarten: liegen im Ordner infokarten, Name = id (sonne.pdf … neptun.pdf, mond.pdf,
+   dazu ceres, io, europa, ganymed, callisto, titan, rhea, pluto, haumea, makemake, eris).
+   Eigene, neu kompilierte Karten: einfach mit gleichem Namen ersetzen (am besten nur die
+   Vorderseite, ohne breiten weißen Rand).
+
+   Welche PDFs an welcher Station erscheinen, steht in planeten.js (Zeilen "infokarten" und
+   "infotexte"). Die erste Datei wird zum großen Knopf, weitere erscheinen unter "Mehr dazu".
+   Beispiel Jupiter: Infokarte Jupiter + Io, Europa, Ganymed, Callisto; Infotext Jupiter + Jupitermonde.
+   Keine Mondkarten in der Kurzfassung gewünscht? Die Namen aus der Liste löschen.
+
+d) Den INHALT dieses Ordners (nicht den Ordner selbst) zu einer ZIP-Datei packen:
+   alles markieren -> Rechtsklick -> "Senden an -> ZIP-komprimierter Ordner" (Windows)
+   bzw. "Komprimieren" (Mac).
+   Größe prüfen: Modelle + ca. 5 MB. Ist die ZIP größer als die Upload-Grenze des Kurses,
+   die Ordner einzeln hochladen (Schritt 2b) oder die Administration fragen.
+
+
+SCHRITT 2: IN MOODLE ANLEGEN (Lehrkraft mit Bearbeitungsrechten im Kurs)
+----------------------------------------------------------------------
+a) Kurs öffnen -> "Bearbeiten einschalten" -> "Aktivität oder Material anlegen" -> "Datei".
+   Name: z. B. "Planetenweg".
+b) ZIP-Datei in das Dateifeld ziehen. Auf die ZIP klicken -> "Entpacken".
+   Danach auf  index.html  klicken -> "Als Hauptdatei festlegen".
+   Die ZIP-Datei selbst kann danach gelöscht werden (spart Platz).
+c) Abschnitt "Darstellung": Anzeige "Öffnen".
+   Dort ggf. "Mehr anzeigen …": "Filter für Dateiinhalte verwenden" = "Nie" (Standard).
+   (Sonst verändern Moodle-Filter den Programmcode der index.html.)
+d) Abschnitt "Verfügbarkeit": sichtbar. KEINE Voraussetzungen / Einschränkungen setzen.
+e) "Speichern und anzeigen".
+
+f) Kurs -> "Teilnehmer/innen" -> Zahnrad bzw. "Einschreibemethoden" -> "Gastzugang":
+   aktivieren (Auge öffnen), "Gastzugang erlauben: Ja", KEIN Kennwort.
+   (Ein Kennwort würde bei jedem Scan abgefragt.)
+   Erscheint "Gastzugang" nicht in der Liste: Administration fragen (siehe Checkliste).
+
+
+SCHRITT 3: QR-CODES ERZEUGEN
+----------------------------
+a) In Moodle das Material "Planetenweg" anklicken. Die Übersicht erscheint.
+   In der Adresszeile steht jetzt etwa:
+     https://<moodle-adresse>/pluginfile.php/12345/mod_resource/content/1/index.html
+b) Ganz unten auf "QR-Codes für die Stationen drucken (Lehrkraft)" tippen.
+   Die Adresse wird automatisch übernommen. "Kurzfassung (10 Stationen)" oder
+   "Alle Stationen" wählen -> "Drucken".
+c) VOR DEM DRUCKEN TESTEN: einen Code mit einem Handy scannen, das NICHT in Moodle angemeldet
+   ist (oder am PC ein privates Browserfenster). Erscheint das Modell sofort, ist alles richtig.
+   Erscheint die Moodle-Anmeldeseite, fehlt eine Einstellung (Schritt 2f bzw. Checkliste).
+
+Gut zu wissen:
+- Werden später Dateien ausgetauscht, ändert Moodle die Zahl hinter "content/".
+  Die gedruckten QR-Codes funktionieren trotzdem weiter (Moodle ignoriert diese Zahl).
+  Neu drucken muss man nur, wenn das Material gelöscht und neu angelegt wird.
+- Moodle lässt Dateien standardmäßig bis zu 6 Stunden im Zwischenspeicher des Handys.
+  Neue Modelle und PDFs erkennt die Seite selbst; eine geänderte index.html oder planeten.js
+  erscheint auf Handys, die die Seite schon geöffnet hatten, ggf. erst einige Stunden später.
+  Änderungen deshalb nicht am Tag der Durchführung machen.
+- Alte QR-Codes der GitHub-Seite (…/#erde) funktionieren in dieser Fassung auch,
+  sofern die Adresse davor stimmt. Für Moodle immer die neuen Codes (…?station=erde) verwenden:
+  Der Teil hinter # geht verloren, falls Moodle zwischendurch eine Anmeldung verlangt.
+
+
+CHECKLISTE FÜR DIE MOODLE-ADMINISTRATION
+----------------------------------------
+(Diese Punkte kann nur die Administration einstellen. Bei der UniSchulPlattform:
+ Ansprechpartner der Plattform bzw. Uni Erfurt.)
+
+[ ] Einschreibemethode "Gastzugang" ist systemweit aktiviert
+    Website-Administration -> Plugins -> Einschreibung -> Übersicht: "Gastzugang" (Auge offen)
+[ ] Gäste werden automatisch angemeldet (Standard: AUS!)
+    Website-Administration -> Nutzer/innen -> Rechte -> Nutzerrichtlinien ("User policies")
+    -> "Gäste automatisch anmelden" ("Auto-login guests", autologinguests) = Ja
+    Ohne diese Einstellung sehen die Schüler/innen nach dem Scannen die Anmeldeseite und
+    müssen erst "Als Gast anmelden" tippen (einmal pro Gerät und Sitzung); danach leitet
+    Moodle in der Regel zur gescannten Station weiter.
+[ ] Die Gast-Rolle darf Datei-Material ansehen (mod/resource:view – Standard: erlaubt)
+[ ] "Slash-Argumente verwenden" ("Use slash arguments", slasharguments) = Ja (Standard)
+    Website-Administration -> Server -> HTTP
+    Ohne diese Einstellung finden die Seiten ihre Unterordner (modelle, infotexte, js) nicht.
+[ ] Upload-Grenze für den Kurs ausreichend (Größe der ZIP, siehe Schritt 1d)
+    Website-Administration -> Sicherheit -> Website-Sicherheit -> "Maximale Dateigröße"
+    sowie die Kurseinstellung "Maximale Dateigröße"; PHP upload_max_filesize/post_max_size
+[ ] Voreinstellung "Filter für Dateiinhalte verwenden" = Nie (Standard)
+    Website-Administration -> Plugins -> Aktivitäten -> Datei
+    (sonst verändern Moodle-Filter den Programmcode der index.html)
+[ ] Falls der Webserver eine Content-Security-Policy sendet (Moodle selbst tut das nicht):
+    Skripte und Worker von der eigenen Adresse sowie Bilder als blob: und data: erlauben.
+[ ] HTTPS (empfohlen; manche Handys warnen bei http:// oder blockieren Funktionen).
+
+
+TECHNISCHE VORAUSSETZUNGEN VOR ORT
+----------------------------------
+- Ein Gerät pro Gruppe mit aktuellem Browser (iOS 15 oder neuer, Android mit aktuellem Chrome).
+  Kamera-App des Handys genügt zum Scannen.
+- Mobiles Internet oder Schul-WLAN am Planetenweg. Datenmenge je Station etwa 1-5 MB (Modell)
+  plus 0,1-0,2 MB je Infotext; einmalig ca. 1 MB für die 3D-Bibliothek und ca. 3 MB für die
+  PDF-Anzeige. Bereits besuchte Stationen kommen aus dem Zwischenspeicher.
+- Schul-Webfilter: die Moodle-Adresse muss erreichbar sein (sonst nichts).
+- Rückfallebene: gedruckte Infokarten/Infotexte an den Stationen.
+  Ausführliche Anleitung: Dokument "Digitaler Planetenweg in Moodle – Anleitung".
+- Datenschutz: Es werden keine Namen erhoben. Moodle legt beim Gastzugang eine anonyme
+  Sitzung an (Cookie) und protokolliert Aufrufe wie bei jedem Moodle-Zugriff.
+
+
+FEHLERMELDUNGEN AUF DER SEITE
+-----------------------------
+"Datei nicht gefunden: modelle/xyz.glb"   -> Name prüfen (klein, .glb), liegt im Ordner modelle?
+"Kein Zugriff … Anmeldung"                -> Gastzugang (Schritt 2f) / Checkliste prüfen;
+                                             sonst Seite neu laden (Sitzung abgelaufen).
+"Die 3D-Anzeige konnte nicht geladen werden" -> js/model-viewer.min.js fehlt (Schritt 1a).
+"Infokarte folgt" / "Infotext folgt"     -> PDF fehlt oder Name passt nicht zu planeten.js.
+"Unbekannte Station"                      -> QR-Code passt nicht zu den ids in planeten.js.
